@@ -144,8 +144,12 @@ class alphaBetaAgent(Agent):
             raise SearchTimeout()
         self.nodes += 1
 
-        if depth == 0 or board.is_game_over():
+        if board.is_game_over():
             return self.utility.board_value(board)
+
+        # Niet meteen evalueren op de horizon: eerst de slagwisselingen uitrekenen
+        if depth == 0:
+            return self.quiescence(board, alpha, beta, maximizing)
 
         if maximizing:
             value = -INFINITY
@@ -173,5 +177,56 @@ class alphaBetaAgent(Agent):
             value = min(value, val)
             beta = min(beta, value)
             if beta <= alpha:
+                break
+        return value
+
+    def quiescence(self, board: Board, alpha: int, beta: int, maximizing: bool) -> int:
+        """
+        Zoekt na de vaste diepte verder, maar enkel naar slagzetten, tot de stelling 'rustig' is.
+        Zo evalueren we nooit midden in een slagwisseling (horizon effect): zonder dit denkt de agent
+        dat 'dame slaat gedekte pion' +1 pion oplevert, omdat hij het terugslaan niet meer ziet.
+        """
+        if time.time() > self.deadline:
+            raise SearchTimeout()
+        self.nodes += 1
+
+        in_check = board.is_check()
+
+        if in_check:
+            # Wie schaak staat, moet reageren: 'niets doen' (stand pat) is geen optie,
+            # dus bekijken we alle uitwegen en niet alleen de slagzetten.
+            moves = list(board.legal_moves)
+            if not moves:
+                return self.utility.board_value(board)  # schaakmat
+            value = -INFINITY if maximizing else INFINITY
+        else:
+            # Stand pat: de speler aan zet is niet verplicht om te slaan,
+            # dus de huidige evaluatie is al een ondergrens (wit) of bovengrens (zwart).
+            stand_pat = self.utility.board_value(board)
+            if maximizing:
+                if stand_pat >= beta:
+                    return stand_pat
+                alpha = max(alpha, stand_pat)
+            else:
+                if stand_pat <= alpha:
+                    return stand_pat
+                beta = min(beta, stand_pat)
+            value = stand_pat
+            moves = board.generate_legal_captures()
+
+        for move in self.order_moves(board, moves):
+            board.push(move)
+            try:
+                val = self.quiescence(board, alpha, beta, not maximizing)
+            finally:
+                board.pop()
+
+            if maximizing:
+                value = max(value, val)
+                alpha = max(alpha, value)
+            else:
+                value = min(value, val)
+                beta = min(beta, value)
+            if alpha >= beta:
                 break
         return value
