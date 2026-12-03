@@ -2,6 +2,10 @@ import chess
 from fiveaichess.utilities.utility import Utility
 
 
+# Waarde van schaakmat: veel groter dan alle materiaal samen, zodat mat altijd wint van materiaal
+MATE_SCORE = 999999
+
+
 class alphaBetaUtility(Utility):
     PIECE_VALUES = {
         chess.PAWN: 100,
@@ -14,9 +18,12 @@ class alphaBetaUtility(Utility):
 
     def board_value(self, board: chess.Board) -> int:
         if board.is_checkmate():
-            return -999999 if board.turn == chess.WHITE else 999999
+            return -MATE_SCORE if board.turn == chess.WHITE else MATE_SCORE
 
-        if board.is_stalemate() or board.is_insufficient_material() or board.can_claim_draw():
+        # is_repetition(3) en is_fifty_moves() zijn veel goedkoper dan can_claim_draw(),
+        # dat voor elke legale zet nagaat of die tot een remise-claim leidt. Dit wordt per blad opgeroepen.
+        if (board.is_stalemate() or board.is_insufficient_material()
+                or board.is_repetition(3) or board.is_fifty_moves()):
             return 0
 
         score = 0
