@@ -4,6 +4,7 @@ import chess
 from chess import Board, Move
 from fiveaichess.agents.agent import Agent
 from fiveaichess.utilities.utility import Utility
+from fiveaichess.utilities.alphaBetaUtility import MATE_SCORE
 
 
 INFINITY = 10**9
@@ -32,6 +33,9 @@ PRIORITY_PREVIOUS_BEST = 1000
 PRIORITY_CAPTURE = 100
 PRIORITY_PROMOTION = 90
 
+# Scores boven deze grens zijn mat-scores (geen materiaalvoordeel komt ooit zo hoog)
+MATE_THRESHOLD = MATE_SCORE - 1000
+
 
 class SearchTimeout(Exception):
     """Wordt opgegooid zodra de tijd voor deze zet op is, om de zoektocht meteen af te breken."""
@@ -47,6 +51,8 @@ class alphaBetaAgent(Agent):
         self.last_completed_depth = 0
         # Aantal bezochte knopen in de laatste zoektocht (voor metingen in het rapport)
         self.nodes = 0
+        # Lengte van de zetgeschiedenis bij de start van de zoektocht, om de mat-afstand te kennen
+        self.root_ply = 0
 
     def calculate_move(self, board: Board, constraints: dict[str, int] | None = None) -> Move:
         constraints = constraints or {}
@@ -64,6 +70,7 @@ class alphaBetaAgent(Agent):
         best_move = random.choice(legal_moves)
         self.last_completed_depth = 0
         self.nodes = 0
+        self.root_ply = len(board.move_stack)
 
         for depth in range(1, max_depth + 1):
             try:
@@ -139,13 +146,25 @@ class alphaBetaAgent(Agent):
         attacker = board.piece_type_at(move.from_square)
         return 10 * ORDERING_PIECE_VALUES[victim] - ORDERING_PIECE_VALUES[attacker]
 
+    def evaluate(self, board: Board) -> int:
+        """
+        Utility-waarde, maar een mat dichter bij de wortel scoort extremer.
+        Zonder deze correctie zijn 'mat in 1' en 'mat in 5' even goed, en kan de agent
+        rond een gewonnen stelling blijven draaien zonder ooit mat te zetten.
+        """
+        value = self.utility.board_value(board)
+        if abs(value) >= MATE_THRESHOLD:
+            ply = len(board.move_stack) - self.root_ply
+            value = value - ply if value > 0 else value + ply
+        return value
+
     def alpha_beta(self, board: Board, depth: int, alpha: int, beta: int, maximizing: bool) -> int:
         if time.time() > self.deadline:
             raise SearchTimeout()
         self.nodes += 1
 
         if board.is_game_over():
-            return self.utility.board_value(board)
+            return self.evaluate(board)
 
         # Niet meteen evalueren op de horizon: eerst de slagwisselingen uitrekenen
         if depth == 0:
@@ -197,12 +216,12 @@ class alphaBetaAgent(Agent):
             # dus bekijken we alle uitwegen en niet alleen de slagzetten.
             moves = list(board.legal_moves)
             if not moves:
-                return self.utility.board_value(board)  # schaakmat
+                return self.evaluate(board)  # schaakmat
             value = -INFINITY if maximizing else INFINITY
         else:
             # Stand pat: de speler aan zet is niet verplicht om te slaan,
             # dus de huidige evaluatie is al een ondergrens (wit) of bovengrens (zwart).
-            stand_pat = self.utility.board_value(board)
+            stand_pat = self.evaluate(board)
             if maximizing:
                 if stand_pat >= beta:
                     return stand_pat
