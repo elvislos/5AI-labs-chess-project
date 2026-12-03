@@ -17,6 +17,21 @@ EXPECTED_MOVES_LEFT = 30
 # Deel van de increment dat we per zet durven op te gebruiken (rest is veiligheidsmarge)
 INCREMENT_USAGE = 0.8
 
+# Enkel gebruikt om zetten te sorteren, niet om het bord te evalueren
+ORDERING_PIECE_VALUES = {
+    chess.PAWN: 1,
+    chess.KNIGHT: 3,
+    chess.BISHOP: 3,
+    chess.ROOK: 5,
+    chess.QUEEN: 9,
+    chess.KING: 10,
+}
+
+# Prioriteiten bij het sorteren: hoe hoger, hoe vroeger de zet bekeken wordt
+PRIORITY_PREVIOUS_BEST = 1000
+PRIORITY_CAPTURE = 100
+PRIORITY_PROMOTION = 90
+
 
 class SearchTimeout(Exception):
     """Wordt opgegooid zodra de tijd voor deze zet op is, om de zoektocht meteen af te breken."""
@@ -30,6 +45,8 @@ class alphaBetaAgent(Agent):
         super().__init__(utility, time_limit_move)
         self.deadline = 0.0
         self.last_completed_depth = 0
+        # Aantal bezochte knopen in de laatste zoektocht (voor metingen in het rapport)
+        self.nodes = 0
 
     def calculate_move(self, board: Board, constraints: dict[str, int] | None = None) -> Move:
         constraints = constraints or {}
@@ -46,6 +63,7 @@ class alphaBetaAgent(Agent):
         # want een half afgewerkte diepte heeft niet alle zetten met elkaar vergeleken.
         best_move = random.choice(legal_moves)
         self.last_completed_depth = 0
+        self.nodes = 0
 
         for depth in range(1, max_depth + 1):
             try:
@@ -78,11 +96,7 @@ class alphaBetaAgent(Agent):
         best_value = -INFINITY if maximizing else INFINITY
         best_move = previous_best
 
-        # De beste zet van de vorige diepte eerst proberen: die is meestal nog steeds goed,
-        # waardoor alpha/beta meteen scherp staan en we meer kunnen snoeien.
-        ordered_moves = [previous_best] + [move for move in legal_moves if move != previous_best]
-
-        for move in ordered_moves:
+        for move in self.order_moves(board, legal_moves, previous_best):
             board.push(move)
             try:
                 val = self.alpha_beta(board, depth - 1, alpha, beta, not maximizing)
@@ -102,16 +116,40 @@ class alphaBetaAgent(Agent):
 
         return best_move
 
+    def order_moves(self, board: Board, moves, first_move: Move | None = None) -> list[Move]:
+        """
+        Alpha-beta snoeit het meest als de beste zet als eerste bekeken wordt.
+        Volgorde: beste zet van de vorige diepte, dan slagen (MVV-LVA), dan promoties, dan de rest.
+        """
+        def priority(move: Move) -> int:
+            if move == first_move:
+                return PRIORITY_PREVIOUS_BEST
+            if board.is_capture(move):
+                return PRIORITY_CAPTURE + self.mvv_lva(board, move)
+            if move.promotion:
+                return PRIORITY_PROMOTION
+            return 0
+
+        return sorted(moves, key=priority, reverse=True)
+
+    def mvv_lva(self, board: Board, move: Move) -> int:
+        """Most Valuable Victim, Least Valuable Attacker: pion slaat dame eerst, dame slaat pion laatst."""
+        # Bij en passant staat er niets op het doelveld; het geslagen stuk is dan een pion
+        victim = board.piece_type_at(move.to_square) or chess.PAWN
+        attacker = board.piece_type_at(move.from_square)
+        return 10 * ORDERING_PIECE_VALUES[victim] - ORDERING_PIECE_VALUES[attacker]
+
     def alpha_beta(self, board: Board, depth: int, alpha: int, beta: int, maximizing: bool) -> int:
         if time.time() > self.deadline:
             raise SearchTimeout()
+        self.nodes += 1
 
         if depth == 0 or board.is_game_over():
             return self.utility.board_value(board)
 
         if maximizing:
             value = -INFINITY
-            for move in board.legal_moves:
+            for move in self.order_moves(board, board.legal_moves):
                 board.push(move)
                 try:
                     val = self.alpha_beta(board, depth - 1, alpha, beta, False)
@@ -125,7 +163,7 @@ class alphaBetaAgent(Agent):
             return value
 
         value = INFINITY
-        for move in board.legal_moves:
+        for move in self.order_moves(board, board.legal_moves):
             board.push(move)
             try:
                 val = self.alpha_beta(board, depth - 1, alpha, beta, True)
