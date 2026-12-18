@@ -1,0 +1,56 @@
+{
+  "label": "09b + passed pawns, first version (pairwise)",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "Nf3",
+      "depth": 5,
+      "nodes": 96389,
+      "seconds": 3.0,
+      "nodes_per_second": 32129,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "c4",
+      "depth": 4,
+      "nodes": 68530,
+      "seconds": 3.0,
+      "nodes_per_second": 22843,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 5,
+      "nodes": 84092,
+      "seconds": 3.0,
+      "nodes_per_second": 28030,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "e4",
+      "depth": 4,
+      "nodes": 71796,
+      "seconds": 3.0,
+      "nodes_per_second": 23932,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kd4",
+      "depth": 8,
+      "nodes": 171395,
+      "seconds": 3.0,
+      "nodes_per_second": 57131,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": 92635,
+      "seconds": 3.0,
+      "nodes_per_second": 30878,
+      "tt_hits": null
+    }
+  }
+}

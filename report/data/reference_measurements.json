@@ -1,0 +1,14 @@
+{
+  "random_playouts": {
+    "position": "middlegame",
+    "seconds": 5.01,
+    "playouts": 463,
+    "playouts_per_second": 92.4,
+    "mean_plies": 335
+  },
+  "stockfish_middlegame_3s_one_thread": {
+    "nodes": 1274218,
+    "nps": 424739,
+    "depth": 21
+  }
+}
