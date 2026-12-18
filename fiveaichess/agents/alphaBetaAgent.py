@@ -15,6 +15,13 @@ INFINITY = 10**9
 # Iterative deepening stopt hoe dan ook op deze diepte (enkel relevant bij zeer eenvoudige stellingen)
 MAX_DEPTH = 64
 
+# Hoeveel plies diep tabellen per ply (zoals de killer moves) maximaal gaan; ruim boven MAX_DEPTH,
+# omdat quiescence en schaak-extensies dieper kunnen gaan dan de nominale diepte
+MAX_PLY = 128
+
+# Aantal killer moves dat we per ply onthouden
+KILLERS_PER_PLY = 2
+
 # Bij een schaakklok spelen we ongeveer alsof er nog zoveel zetten te gaan zijn
 EXPECTED_MOVES_LEFT = 30
 
@@ -35,6 +42,7 @@ ORDERING_PIECE_VALUES = {
 PRIORITY_PREVIOUS_BEST = 1000
 PRIORITY_CAPTURE = 100
 PRIORITY_PROMOTION = 90
+PRIORITY_KILLER = 80
 
 # Scores boven deze grens zijn mat-scores (geen materiaalvoordeel komt ooit zo hoog)
 MATE_THRESHOLD = MATE_SCORE - 1000
@@ -66,6 +74,8 @@ class alphaBetaAgent(Agent):
         self.nodes = 0
         # Lengte van de zetgeschiedenis bij de start van de zoektocht, om de mat-afstand te kennen
         self.root_ply = 0
+        # Per ply de rustige zetten die er recent een cutoff gaven (killer moves)
+        self.killers: list[list[Move]] = self.empty_killer_table()
         # Optioneel: wordt na elke afgewerkte diepte opgeroepen (de UCI-engine zet dit, scripts niet)
         self.on_depth_completed: Callable[[SearchProgress], None] | None = None
 
@@ -87,6 +97,8 @@ class alphaBetaAgent(Agent):
         self.last_completed_depth = 0
         self.nodes = 0
         self.root_ply = len(board.move_stack)
+        # Killers van een vorige zet horen bij een andere stelling: opnieuw beginnen
+        self.killers = self.empty_killer_table()
 
         for depth in range(1, max_depth + 1):
             try:
@@ -144,10 +156,12 @@ class alphaBetaAgent(Agent):
 
         return best_move, best_value
 
-    def order_moves(self, board: Board, moves, first_move: Move | None = None) -> list[Move]:
+    def order_moves(self, board: Board, moves, first_move: Move | None = None,
+                    killers: list[Move] = ()) -> list[Move]:
         """
         Alpha-beta snoeit het meest als de beste zet als eerste bekeken wordt.
-        Volgorde: beste zet van de vorige diepte, dan slagen (MVV-LVA), dan promoties, dan de rest.
+        Volgorde: beste zet van de vorige diepte, dan slagen (MVV-LVA), dan promoties,
+        dan killer moves, dan de rest.
         """
         def priority(move: Move) -> int:
             if move == first_move:
@@ -156,6 +170,8 @@ class alphaBetaAgent(Agent):
                 return PRIORITY_CAPTURE + self.mvv_lva(board, move)
             if move.promotion:
                 return PRIORITY_PROMOTION
+            if move in killers:
+                return PRIORITY_KILLER
             return 0
 
         return sorted(moves, key=priority, reverse=True)
@@ -167,6 +183,31 @@ class alphaBetaAgent(Agent):
         attacker = board.piece_type_at(move.from_square)
         return 10 * ORDERING_PIECE_VALUES[victim] - ORDERING_PIECE_VALUES[attacker]
 
+    @staticmethod
+    def empty_killer_table() -> list[list[Move]]:
+        return [[] for _ in range(MAX_PLY)]
+
+    def ply_from_root(self, board: Board) -> int:
+        """Hoeveel zetten we sinds het begin van de zoektocht 'virtueel' gespeeld hebben."""
+        return len(board.move_stack) - self.root_ply
+
+    def store_killer(self, board: Board, move: Move) -> None:
+        """
+        Een rustige zet die een cutoff gaf, is vaak ook in een broer-tak op dezelfde ply sterk
+        (bv. een dreiging die de tegenstander moet beantwoorden). Slagen en promoties niet:
+        die komen via MVV-LVA al vooraan.
+        """
+        if board.is_capture(move) or move.promotion:
+            return
+        ply = self.ply_from_root(board)
+        if ply >= MAX_PLY:
+            return
+        killers = self.killers[ply]
+        if move in killers:
+            return
+        killers.insert(0, move)
+        del killers[KILLERS_PER_PLY:]
+
     def evaluate(self, board: Board) -> int:
         """
         Utility-waarde, maar een mat dichter bij de wortel scoort extremer.
@@ -175,7 +216,7 @@ class alphaBetaAgent(Agent):
         """
         value = self.utility.board_value(board)
         if abs(value) >= MATE_THRESHOLD:
-            ply = len(board.move_stack) - self.root_ply
+            ply = self.ply_from_root(board)
             value = value - ply if value > 0 else value + ply
         return value
 
@@ -191,9 +232,13 @@ class alphaBetaAgent(Agent):
         if depth == 0:
             return self.quiescence(board, alpha, beta, maximizing)
 
+        ply = self.ply_from_root(board)
+        killers = self.killers[ply] if ply < MAX_PLY else []
+        ordered_moves = self.order_moves(board, board.legal_moves, killers=killers)
+
         if maximizing:
             value = -INFINITY
-            for move in self.order_moves(board, board.legal_moves):
+            for move in ordered_moves:
                 board.push(move)
                 try:
                     val = self.alpha_beta(board, depth - 1, alpha, beta, False)
@@ -203,11 +248,12 @@ class alphaBetaAgent(Agent):
                 value = max(value, val)
                 alpha = max(alpha, value)
                 if alpha >= beta:
+                    self.store_killer(board, move)
                     break
             return value
 
         value = INFINITY
-        for move in self.order_moves(board, board.legal_moves):
+        for move in ordered_moves:
             board.push(move)
             try:
                 val = self.alpha_beta(board, depth - 1, alpha, beta, True)
@@ -217,6 +263,7 @@ class alphaBetaAgent(Agent):
             value = min(value, val)
             beta = min(beta, value)
             if beta <= alpha:
+                self.store_killer(board, move)
                 break
         return value
 
