@@ -186,15 +186,16 @@ class alphaBetaUtility(Utility):
         Eén vaste tabel kan niet allebei; daardoor trok de koning in eindspelen terug.
         """
         phase = self.game_phase(board)
-        score = 0
+        weighted_sum = 0
         for color, sign in ((chess.WHITE, 1), (chess.BLACK, -1)):
             square = board.king(color)
             if square is None:
                 continue
             index = square if color == chess.WHITE else chess.square_mirror(square)
             middlegame, endgame = KING_PST[index], KING_ENDGAME_PST[index]
-            score += sign * (middlegame * phase + endgame * (MAX_PHASE - phase)) // MAX_PHASE
-        return score
+            weighted_sum += sign * (middlegame * phase + endgame * (MAX_PHASE - phase))
+        # Afronden naar nul (niet naar beneden zoals //), zodat een gespiegelde stelling exact de tegengestelde score krijgt
+        return int(weighted_sum / MAX_PHASE)
 
     def bishop_pair_score(self, board: chess.Board) -> int:
         score = 0
