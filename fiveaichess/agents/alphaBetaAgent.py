@@ -1,5 +1,8 @@
 import random
 import time
+from dataclasses import dataclass
+from typing import Callable
+
 import chess
 from chess import Board, Move
 from fiveaichess.agents.agent import Agent
@@ -41,6 +44,16 @@ class SearchTimeout(Exception):
     """Wordt opgegooid zodra de tijd voor deze zet op is, om de zoektocht meteen af te breken."""
 
 
+@dataclass
+class SearchProgress:
+    """Wat we na elke volledig afgewerkte diepte weten; de UCI-engine toont dit als 'info'-regel."""
+    depth: int
+    score: int          # vanuit wit bekeken, zoals de Utility
+    nodes: int
+    seconds: float
+    best_move: Move
+
+
 class alphaBetaAgent(Agent):
     name = "AlphaBetaAgent"
     author = "UAntwerp - Robbe De Wit & Elvis Los"
@@ -53,6 +66,8 @@ class alphaBetaAgent(Agent):
         self.nodes = 0
         # Lengte van de zetgeschiedenis bij de start van de zoektocht, om de mat-afstand te kennen
         self.root_ply = 0
+        # Optioneel: wordt na elke afgewerkte diepte opgeroepen (de UCI-engine zet dit, scripts niet)
+        self.on_depth_completed: Callable[[SearchProgress], None] | None = None
 
     def calculate_move(self, board: Board, constraints: dict[str, int] | None = None) -> Move:
         constraints = constraints or {}
@@ -61,7 +76,8 @@ class alphaBetaAgent(Agent):
         if not legal_moves:
             raise ValueError("Geen legale zetten beschikbaar")
 
-        self.deadline = time.time() + self.time_budget(board, constraints)
+        start_time = time.time()
+        self.deadline = start_time + self.time_budget(board, constraints)
         max_depth = constraints.get("depth", MAX_DEPTH)
 
         # Iterative deepening: eerst diepte 1, dan 2, ... zolang er tijd is.
@@ -74,10 +90,14 @@ class alphaBetaAgent(Agent):
 
         for depth in range(1, max_depth + 1):
             try:
-                best_move = self.search_root(board, depth, legal_moves, best_move)
+                best_move, best_value = self.search_root(board, depth, legal_moves, best_move)
                 self.last_completed_depth = depth
             except SearchTimeout:
                 break
+
+            if self.on_depth_completed:
+                self.on_depth_completed(SearchProgress(depth, best_value, self.nodes,
+                                                       time.time() - start_time, best_move))
 
         return best_move
 
@@ -96,7 +116,8 @@ class alphaBetaAgent(Agent):
         increment = constraints.get(increment_key, 0) / 1000
         return remaining / EXPECTED_MOVES_LEFT + increment * INCREMENT_USAGE
 
-    def search_root(self, board: Board, depth: int, legal_moves: list[Move], previous_best: Move) -> Move:
+    def search_root(self, board: Board, depth: int, legal_moves: list[Move],
+                    previous_best: Move) -> tuple[Move, int]:
         maximizing = board.turn == chess.WHITE
         alpha = -INFINITY
         beta = INFINITY
@@ -121,7 +142,7 @@ class alphaBetaAgent(Agent):
                     best_move = move
                 beta = min(beta, best_value)
 
-        return best_move
+        return best_move, best_value
 
     def order_moves(self, board: Board, moves, first_move: Move | None = None) -> list[Move]:
         """
