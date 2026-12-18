@@ -70,6 +70,28 @@ KING_PST = [
     -30, -40, -40, -50, -50, -40, -40, -30,
 ]
 
+# Koning in het eindspel: weinig aanvallers meer over, dus de koning moet naar het centrum
+# om mee te vechten (zelfde oriëntatie als de tabellen hierboven: index 0 = a1)
+KING_ENDGAME_PST = [
+    -50, -30, -30, -30, -30, -30, -30, -50,
+    -30, -30, 0, 0, 0, 0, -30, -30,
+    -30, -10, 20, 30, 30, 20, -10, -30,
+    -30, -10, 30, 40, 40, 30, -10, -30,
+    -30, -10, 30, 40, 40, 30, -10, -30,
+    -30, -10, 20, 30, 30, 20, -10, -30,
+    -30, -20, -10, 0, 0, -10, -20, -30,
+    -50, -40, -30, -20, -20, -30, -40, -50,
+]
+
+# Spelfase uit het resterende materiaal: 24 = alle stukken nog op het bord, 0 = enkel koningen en pionnen
+PHASE_WEIGHTS = {
+    chess.KNIGHT: 1,
+    chess.BISHOP: 1,
+    chess.ROOK: 2,
+    chess.QUEEN: 4,
+}
+MAX_PHASE = 24
+
 BISHOP_PAIR_BONUS = 35
 DOUBLED_PAWN_PENALTY = 15
 ISOLATED_PAWN_PENALTY = 15
@@ -100,6 +122,7 @@ class alphaBetaUtility(Utility):
             score -= len(board.pieces(piece_type, chess.BLACK)) * value
 
         score += self.pst_score(board)
+        score += self.king_score(board)
         score += self.bishop_pair_score(board)
         score += self.pawn_structure_score(board)
 
@@ -114,7 +137,6 @@ class alphaBetaUtility(Utility):
             chess.BISHOP: BISHOP_PST,
             chess.ROOK: ROOK_PST,
             chess.QUEEN: QUEEN_PST,
-            chess.KING: KING_PST,
         }
 
         for piece_type, pst in piece_tables.items():
@@ -123,6 +145,32 @@ class alphaBetaUtility(Utility):
             for square in board.pieces(piece_type, chess.BLACK):
                 score -= pst[chess.square_mirror(square)]
 
+        return score
+
+    def game_phase(self, board: chess.Board) -> int:
+        """24 in de beginstelling, daalt naarmate stukken (geen pionnen) van het bord gaan."""
+        phase = 0
+        for piece_type, weight in PHASE_WEIGHTS.items():
+            phase += weight * len(board.pieces(piece_type, chess.WHITE))
+            phase += weight * len(board.pieces(piece_type, chess.BLACK))
+        # Na een promotie kan er meer materiaal zijn dan in de beginstelling
+        return min(phase, MAX_PHASE)
+
+    def king_score(self, board: chess.Board) -> int:
+        """
+        Tapered evaluation: de koningswaarde glijdt van de middenspeltabel (koning veilig in de hoek)
+        naar de eindspeltabel (koning naar het centrum), afhankelijk van de spelfase.
+        Eén vaste tabel kan niet allebei; daardoor trok de koning in eindspelen terug.
+        """
+        phase = self.game_phase(board)
+        score = 0
+        for color, sign in ((chess.WHITE, 1), (chess.BLACK, -1)):
+            square = board.king(color)
+            if square is None:
+                continue
+            index = square if color == chess.WHITE else chess.square_mirror(square)
+            middlegame, endgame = KING_PST[index], KING_ENDGAME_PST[index]
+            score += sign * (middlegame * phase + endgame * (MAX_PHASE - phase)) // MAX_PHASE
         return score
 
     def bishop_pair_score(self, board: chess.Board) -> int:
