@@ -100,6 +100,24 @@ ISOLATED_PAWN_PENALTY = 15
 # hoe verder de pion staat, hoe moeilijker hij te stoppen is
 PASSED_PAWN_BONUS_BY_RANK = [0, 10, 15, 25, 40, 60, 90, 0]
 
+
+def _passed_pawn_mask(square: chess.Square, color: chess.Color) -> int:
+    """Bitmasker van de velden vóór een pion, op zijn eigen lijn en de twee buurlijnen."""
+    file, rank = chess.square_file(square), chess.square_rank(square)
+    ranks_ahead = range(rank + 1, 8) if color == chess.WHITE else range(0, rank)
+    mask = 0
+    for f in range(max(0, file - 1), min(7, file + 1) + 1):
+        for r in ranks_ahead:
+            mask |= chess.BB_SQUARES[chess.square(f, r)]
+    return mask
+
+
+# Eén keer vooraf berekend: een pion is vrij als er geen vijandelijke pion in zijn masker staat
+PASSED_PAWN_MASKS = {
+    color: [_passed_pawn_mask(square, color) for square in chess.SQUARES]
+    for color in (chess.WHITE, chess.BLACK)
+}
+
 class alphaBetaUtility(Utility):
     PIECE_VALUES = {
         chess.PAWN: 100,
@@ -216,24 +234,11 @@ class alphaBetaUtility(Utility):
         """Bonus voor pionnen die geen vijandelijke pion meer voor zich hebben op hun eigen of een buurlijn."""
         score = 0
         for color, sign in ((chess.WHITE, 1), (chess.BLACK, -1)):
-            enemy_pawns = board.pieces(chess.PAWN, not color)
+            enemy_pawns = board.pieces_mask(chess.PAWN, not color)
             for square in board.pieces(chess.PAWN, color):
-                if self.is_passed_pawn(square, color, enemy_pawns):
-                    relative_rank = chess.square_rank(square) if color == chess.WHITE \
-                        else 7 - chess.square_rank(square)
-                    score += sign * PASSED_PAWN_BONUS_BY_RANK[relative_rank]
+                if PASSED_PAWN_MASKS[color][square] & enemy_pawns:
+                    continue
+                relative_rank = chess.square_rank(square) if color == chess.WHITE \
+                    else 7 - chess.square_rank(square)
+                score += sign * PASSED_PAWN_BONUS_BY_RANK[relative_rank]
         return score
-
-    @staticmethod
-    def is_passed_pawn(square: chess.Square, color: chess.Color, enemy_pawns: chess.SquareSet) -> bool:
-        file = chess.square_file(square)
-        rank = chess.square_rank(square)
-        for enemy in enemy_pawns:
-            if abs(chess.square_file(enemy) - file) > 1:
-                continue
-            enemy_rank = chess.square_rank(enemy)
-            # Wit loopt naar boven, zwart naar beneden: enkel pionnen 'voor' deze pion blokkeren hem
-            is_ahead = enemy_rank > rank if color == chess.WHITE else enemy_rank < rank
-            if is_ahead:
-                return False
-        return True
