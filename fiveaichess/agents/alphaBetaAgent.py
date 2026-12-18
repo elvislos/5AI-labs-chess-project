@@ -65,7 +65,7 @@ class Bound(Enum):
     """Wat een opgeslagen score betekent. Door alpha-beta is een score niet altijd exact."""
     EXACT = "exact"   # de echte minimax-waarde
     LOWER = "lower"   # er was een cutoff omdat de score >= beta: de echte waarde is minstens zo hoog
-    UPPER = "upper"   # geen enkele zet haalde alpha: de echte waarde is hoogstens zo hoog
+    UPPER = "upper"   # geen enkele zet verbeterde alpha: de echte waarde is hoogstens zo hoog
 
 
 class TTEntry(NamedTuple):
@@ -157,7 +157,7 @@ class alphaBetaAgent(Agent):
         """
         In de opening is het aantal stellingen klein en goed bestudeerd: opzoeken is daar
         sneller en beter dan zoeken (les 08: search versus lookup). Bij meerdere boekzetten
-        kiezen we gewogen volgens hoe vaak ze in het boek voorkomen, zodat we niet voorspelbaar zijn.
+        kiezen we gewogen volgens het gewicht dat het boek elke zet geeft, zodat we niet voorspelbaar zijn.
         """
         if not OPENING_BOOK_PATH.exists():
             return None
@@ -231,7 +231,7 @@ class alphaBetaAgent(Agent):
         return sorted(moves, key=priority, reverse=True)
 
     def mvv_lva(self, board: Board, move: Move) -> int:
-        """Most Valuable Victim, Least Valuable Attacker: pion slaat dame eerst, dame slaat pion laatst."""
+        """Most Valuable Victim, Least Valuable Attacker: pion slaat dame eerst, koning slaat pion laatst."""
         # Bij en passant staat er niets op het doelveld; het geslagen stuk is dan een pion
         victim = board.piece_type_at(move.to_square) or chess.PAWN
         attacker = board.piece_type_at(move.from_square)
@@ -285,7 +285,7 @@ class alphaBetaAgent(Agent):
         ply = self.ply_from_root(board)
 
         # Check extension: wie schaak staat, heeft weinig zetten en de stelling is scherp.
-        # Eén ply extra kost dus weinig en laat ons matcombinaties zien die net achter de horizon liggen.
+        # Eén ply extra kost hier minder dan elders en toont matcombinaties net achter de horizon.
         if board.is_check() and ply < MAX_PLY:
             depth += 1
 
