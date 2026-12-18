@@ -34,6 +34,11 @@ def best_move(fen: str, constraints: dict[str, int] | None = None) -> tuple[ches
     return board, move
 
 
+def at_depth(depth: int) -> dict[str, int]:
+    """Zoek tot een vaste diepte: zo hangt het resultaat niet af van hoe druk de machine is."""
+    return {"depth": depth, "movetime": FIXED_DEPTH_TIME_MS}
+
+
 def search_fixed_depth(fen: str, depth: int, use_transposition_table: bool = True) -> tuple[str, int]:
     """Zoekt tot een vaste diepte en geeft de gekozen zet (SAN) en de score van de wortel terug."""
     board = chess.Board(fen)
@@ -47,23 +52,23 @@ def search_fixed_depth(fen: str, depth: int, use_transposition_table: bool = Tru
 class AlphaBetaAgentTest(unittest.TestCase):
 
     def test_finds_mate_in_one_for_white(self):
-        board, move = best_move("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1")
+        board, move = best_move("6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1", at_depth(2))
         self.assertEqual(board.san(move), "Ra8#")
 
     def test_finds_mate_in_one_for_black(self):
-        board, move = best_move("r5k1/8/8/8/8/8/5PPP/6K1 b - - 0 1")
+        board, move = best_move("r5k1/8/8/8/8/8/5PPP/6K1 b - - 0 1", at_depth(2))
         self.assertEqual(board.san(move), "Ra1#")
 
     def test_finds_mate_in_two(self):
-        board, move = best_move("r2qkb1r/pp2nppp/3p4/2pNN1B1/2BnP3/3P4/PPP2PPP/R2bK2R w KQkq - 1 1")
+        board, move = best_move("r2qkb1r/pp2nppp/3p4/2pNN1B1/2BnP3/3P4/PPP2PPP/R2bK2R w KQkq - 1 1", at_depth(3))
         self.assertEqual(board.san(move), "Nf6+")
 
     def test_captures_hanging_queen(self):
-        board, move = best_move("rnb1kbnr/pppp1ppp/8/4p1q1/4P3/3P4/PPP2PPP/RNBQKBNR w KQkq - 1 3")
+        board, move = best_move("rnb1kbnr/pppp1ppp/8/4p1q1/4P3/3P4/PPP2PPP/RNBQKBNR w KQkq - 1 3", at_depth(3))
         self.assertEqual(board.san(move), "Bxg5")
 
     def test_does_not_take_defended_pawn_with_queen(self):
-        # Dxd5 lijkt +1 pion, maar exd5 wint de dame: quiescence moet dit zien
+        # Dxd5 of Pxd5 lijkt +1 pion, maar exd5 wint het stuk terug: quiescence moet dit zien
         board, move = best_move("rnbqkbnr/ppp2ppp/4p3/3p4/8/2N2Q2/PPPPPPPP/R1B1KBNR w KQkq - 0 3",
                                 {"depth": 1, "movetime": 30000})
         self.assertNotIn(board.san(move), {"Qxd5", "Nxd5"})
@@ -101,7 +106,7 @@ class AlphaBetaAgentTest(unittest.TestCase):
 
     def test_king_does_not_retreat_in_pawn_endgame(self):
         # Tapered eval: in het eindspel hoort de koning naar het centrum, niet terug naar de 2e rij
-        board, move = best_move("8/8/4k3/8/4P3/4K3/8/8 w - - 0 1")
+        board, move = best_move("8/8/4k3/8/4P3/4K3/8/8 w - - 0 1", at_depth(6))
         self.assertEqual(board.piece_type_at(move.from_square), chess.KING)
         self.assertGreaterEqual(chess.square_rank(move.to_square), chess.square_rank(move.from_square))
 
