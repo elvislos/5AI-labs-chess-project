@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 318" width="133.5mm" height="79.5mm">
+  <title>F3. What each engine version added</title>
+  <desc>Bar chart of nodes per second and line chart of the depth completed in three seconds for twelve successive engine versions, from the first alpha-beta agent to the final engine.</desc>
+  <defs><style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: #1a1a1a; font-size: 11px; }
+    .t-klein { font-size: 9.5px; }
+    .t-titel { font-size: 12px; font-weight: 700; }
+    .midden { text-anchor: middle; }
+    .eind { text-anchor: end; }
+    .zacht { fill: #595959; }
+    .as { stroke: #1a1a1a; stroke-width: 1.1; fill: none; }
+    .raster-hoofd { stroke: #b9b9b9; stroke-width: 0.7; fill: none; }
+    .raster-neven { stroke: #dedede; stroke-width: 0.45; fill: none; }
+</style></defs>
+  <text x="52.0" y="13.0" class="t-titel">(a) search speed: nodes per second, mean of 6 positions</text>
+  <line x1="52.0" y1="118.0" x2="492.0" y2="118.0" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="121.5" class="t-klein eind">0k</text>
+  <line x1="52.0" y1="97.8" x2="492.0" y2="97.8" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="101.3" class="t-klein eind">20k</text>
+  <line x1="52.0" y1="77.6" x2="492.0" y2="77.6" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="81.1" class="t-klein eind">40k</text>
+  <line x1="52.0" y1="57.4" x2="492.0" y2="57.4" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="60.9" class="t-klein eind">60k</text>
+  <line x1="52.0" y1="37.2" x2="492.0" y2="37.2" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="40.7" class="t-klein eind">80k</text>
+  <text x="70.3" y="113.0" class="t-klein midden zacht">n/a</text>
+  <text x="107.0" y="113.0" class="t-klein midden zacht">n/a</text>
+  <rect x="131.9" y="107.0" width="23.5" height="11.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="143.7" y="103.0" class="t-klein midden">11k</text>
+  <rect x="168.6" y="102.6" width="23.5" height="15.4" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="180.3" y="98.6" class="t-klein midden">15k</text>
+  <rect x="205.3" y="41.5" width="23.5" height="76.5" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="217.0" y="37.5" class="t-klein midden">76k</text>
+  <rect x="241.9" y="43.0" width="23.5" height="75.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="253.7" y="39.0" class="t-klein midden">74k</text>
+  <rect x="278.6" y="71.6" width="23.5" height="46.4" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="290.3" y="67.6" class="t-klein midden">46k</text>
+  <rect x="315.3" y="70.6" width="23.5" height="47.4" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="327.0" y="66.6" class="t-klein midden">47k</text>
+  <rect x="351.9" y="74.5" width="23.5" height="43.5" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="363.7" y="70.5" class="t-klein midden">43k</text>
+  <rect x="388.6" y="77.0" width="23.5" height="41.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="400.3" y="73.0" class="t-klein midden">41k</text>
+  <rect x="425.3" y="80.5" width="23.5" height="37.5" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="437.0" y="76.5" class="t-klein midden">37k</text>
+  <rect x="461.9" y="82.5" width="23.5" height="35.5" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.2"/>
+  <text x="473.7" y="78.5" class="t-klein midden">35k</text>
+  <line x1="52.0" y1="118.0" x2="492.0" y2="118.0" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="52.0" y="143.0" class="t-titel">(b) depth completed in 3 s per move</text>
+  <line x1="52.0" y1="262.0" x2="492.0" y2="262.0" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="265.5" class="t-klein eind">0</text>
+  <line x1="52.0" y1="243.7" x2="492.0" y2="243.7" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="247.2" class="t-klein eind">3</text>
+  <line x1="52.0" y1="225.3" x2="492.0" y2="225.3" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="228.8" class="t-klein eind">6</text>
+  <line x1="52.0" y1="207.0" x2="492.0" y2="207.0" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="210.5" class="t-klein eind">9</text>
+  <line x1="52.0" y1="188.7" x2="492.0" y2="188.7" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="192.2" class="t-klein eind">12</text>
+  <line x1="52.0" y1="170.3" x2="492.0" y2="170.3" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="173.8" class="t-klein eind">15</text>
+  <line x1="52.0" y1="152.0" x2="492.0" y2="152.0" stroke="#1a1a1a" stroke-width="1.0" class="raster-hoofd"/>
+  <text x="46.0" y="155.5" class="t-klein eind">18</text>
+  <polyline points="70.3,243.7 107.0,231.4 143.7,231.4 180.3,231.4 217.0,225.3 253.7,225.3 290.3,231.4 327.0,231.4 363.7,231.4 400.3,231.4 437.0,225.3 473.7,225.3" fill="none" stroke="#1d5aa5" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="70.3" cy="243.7" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="107.0" cy="231.4" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="143.7" cy="231.4" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="180.3" cy="231.4" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="217.0" cy="225.3" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="253.7" cy="225.3" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="290.3" cy="231.4" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="327.0" cy="231.4" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="363.7" cy="231.4" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="400.3" cy="231.4" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="437.0" cy="225.3" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <circle cx="473.7" cy="225.3" r="2.8" fill="#ffffff" stroke="#1d5aa5" stroke-width="1.6"/>
+  <polyline points="70.3,243.7 107.0,243.7 143.7,237.6 180.3,237.6 217.0,231.4 253.7,231.4 290.3,243.7 327.0,237.6 363.7,237.6 400.3,237.6 437.0,237.6 473.7,237.6" fill="none" stroke="#b25a00" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="70.3" cy="243.7" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="107.0" cy="243.7" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="143.7" cy="237.6" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="180.3" cy="237.6" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="217.0" cy="231.4" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="253.7" cy="231.4" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="290.3" cy="243.7" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="327.0" cy="237.6" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="363.7" cy="237.6" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="400.3" cy="237.6" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="437.0" cy="237.6" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <circle cx="473.7" cy="237.6" r="2.8" fill="#ffffff" stroke="#b25a00" stroke-width="1.6"/>
+  <polyline points="70.3,243.7 107.0,213.1 143.7,213.1 180.3,213.1 217.0,200.9 253.7,200.9 290.3,213.1 327.0,207.0 363.7,207.0 400.3,213.1 437.0,164.2 473.7,164.2" fill="none" stroke="#1e7b4a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="70.3" cy="243.7" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="107.0" cy="213.1" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="143.7" cy="213.1" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="180.3" cy="213.1" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="217.0" cy="200.9" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="253.7" cy="200.9" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="290.3" cy="213.1" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="327.0" cy="207.0" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="363.7" cy="207.0" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="400.3" cy="213.1" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="437.0" cy="164.2" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <circle cx="473.7" cy="164.2" r="2.8" fill="#ffffff" stroke="#1e7b4a" stroke-width="1.6"/>
+  <line x1="52.0" y1="262.0" x2="492.0" y2="262.0" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="70.3" y="276.0" class="t-klein midden">base</text>
+  <text x="70.3" y="287.0" class="t-klein midden zacht">01</text>
+  <text x="107.0" y="276.0" class="t-klein midden">+ID</text>
+  <text x="107.0" y="287.0" class="t-klein midden zacht">02</text>
+  <text x="143.7" y="276.0" class="t-klein midden">+MVV</text>
+  <text x="143.7" y="287.0" class="t-klein midden zacht">03</text>
+  <text x="180.3" y="276.0" class="t-klein midden">+QS</text>
+  <text x="180.3" y="287.0" class="t-klein midden zacht">04</text>
+  <text x="217.0" y="276.0" class="t-klein midden">+draw</text>
+  <text x="217.0" y="287.0" class="t-klein midden zacht">05</text>
+  <text x="253.7" y="276.0" class="t-klein midden">+mate</text>
+  <text x="253.7" y="287.0" class="t-klein midden zacht">06</text>
+  <text x="290.3" y="276.0" class="t-klein midden">+eval</text>
+  <text x="290.3" y="287.0" class="t-klein midden zacht">07</text>
+  <text x="327.0" y="276.0" class="t-klein midden">+killer</text>
+  <text x="327.0" y="287.0" class="t-klein midden zacht">08</text>
+  <text x="363.7" y="276.0" class="t-klein midden">+taper</text>
+  <text x="363.7" y="287.0" class="t-klein midden zacht">09</text>
+  <text x="400.3" y="276.0" class="t-klein midden">+passed</text>
+  <text x="400.3" y="287.0" class="t-klein midden zacht">10</text>
+  <text x="437.0" y="276.0" class="t-klein midden">+TT</text>
+  <text x="437.0" y="287.0" class="t-klein midden zacht">11</text>
+  <text x="473.7" y="276.0" class="t-klein midden">+check</text>
+  <text x="473.7" y="287.0" class="t-klein midden zacht">12</text>
+  <line x1="282.0" y1="139.5" x2="298.0" y2="139.5" stroke="#1d5aa5" stroke-width="2.2"/>
+  <text x="302.0" y="143.0" class="t-klein">opening</text>
+  <line x1="344.4" y1="139.5" x2="360.4" y2="139.5" stroke="#b25a00" stroke-width="2.2"/>
+  <text x="364.4" y="143.0" class="t-klein">middlegame</text>
+  <line x1="422.4" y1="139.5" x2="438.4" y2="139.5" stroke="#1e7b4a" stroke-width="2.2"/>
+  <text x="442.4" y="143.0" class="t-klein">K+P endgame</text>
+</svg>

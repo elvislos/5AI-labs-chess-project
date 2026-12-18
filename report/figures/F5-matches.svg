@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 176" width="133.5mm" height="44.0mm">
+  <title>F5. Match results</title>
+  <desc>Horizontal stacked bars of wins, draws and losses of our engine against its first version and Stockfish at three strength levels, with the score and the implied Elo difference.</desc>
+  <defs><style>
+    text { font-family: Helvetica, Arial, sans-serif; fill: #1a1a1a; font-size: 11px; }
+    .t-klein { font-size: 9.5px; }
+    .t-titel { font-size: 12px; font-weight: 700; }
+    .midden { text-anchor: middle; }
+    .eind { text-anchor: end; }
+    .zacht { fill: #595959; }
+    .as { stroke: #1a1a1a; stroke-width: 1.1; fill: none; }
+    .raster-hoofd { stroke: #b9b9b9; stroke-width: 0.7; fill: none; }
+    .raster-neven { stroke: #dedede; stroke-width: 0.45; fill: none; }
+</style></defs>
+  <text x="150.0" y="16.0" class="t-klein zacht">wins · draws · losses of our engine (10 games each, 1 s per move)</text>
+  <text x="142.0" y="41.0" class="t-klein eind">vs first alpha-beta agent</text>
+  <rect x="150.0" y="28.0" width="225.0" height="20.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.1"/>
+  <text x="262.5" y="42.0" class="t-klein midden">9</text>
+  <rect x="375.0" y="28.0" width="25.0" height="20.0" rx="0" fill="#e6e6e6" stroke="#8c8c8c" stroke-width="1.1"/>
+  <text x="387.5" y="42.0" class="t-klein midden">1</text>
+  <text x="410.0" y="42.0" class="t-klein">score 95%  (Elo diff. +512)</text>
+  <text x="142.0" y="71.0" class="t-klein eind">vs Stockfish, Elo 1320</text>
+  <rect x="150.0" y="58.0" width="200.0" height="20.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.1"/>
+  <text x="250.0" y="72.0" class="t-klein midden">8</text>
+  <rect x="350.0" y="58.0" width="25.0" height="20.0" rx="0" fill="#e6e6e6" stroke="#8c8c8c" stroke-width="1.1"/>
+  <text x="362.5" y="72.0" class="t-klein midden">1</text>
+  <rect x="375.0" y="58.0" width="25.0" height="20.0" rx="0" fill="#fbe0e2" stroke="#c8202b" stroke-width="1.1"/>
+  <text x="387.5" y="72.0" class="t-klein midden">1</text>
+  <text x="410.0" y="72.0" class="t-klein">score 85%  (Elo diff. +301)</text>
+  <text x="142.0" y="101.0" class="t-klein eind">vs Stockfish, Elo 1500</text>
+  <rect x="150.0" y="88.0" width="175.0" height="20.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.1"/>
+  <text x="237.5" y="102.0" class="t-klein midden">7</text>
+  <rect x="325.0" y="88.0" width="25.0" height="20.0" rx="0" fill="#e6e6e6" stroke="#8c8c8c" stroke-width="1.1"/>
+  <text x="337.5" y="102.0" class="t-klein midden">1</text>
+  <rect x="350.0" y="88.0" width="50.0" height="20.0" rx="0" fill="#fbe0e2" stroke="#c8202b" stroke-width="1.1"/>
+  <text x="375.0" y="102.0" class="t-klein midden">2</text>
+  <text x="410.0" y="102.0" class="t-klein">score 75%  (Elo diff. +191)</text>
+  <text x="142.0" y="131.0" class="t-klein eind">vs Stockfish, Elo 1700</text>
+  <rect x="150.0" y="118.0" width="175.0" height="20.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1.1"/>
+  <text x="237.5" y="132.0" class="t-klein midden">7</text>
+  <rect x="325.0" y="118.0" width="75.0" height="20.0" rx="0" fill="#fbe0e2" stroke="#c8202b" stroke-width="1.1"/>
+  <text x="362.5" y="132.0" class="t-klein midden">3</text>
+  <text x="410.0" y="132.0" class="t-klein">score 70%  (Elo diff. +147)</text>
+  <rect x="150.0" y="159.0" width="12.0" height="10.0" rx="0" fill="#dce8f5" stroke="#1d5aa5" stroke-width="1"/>
+  <text x="166.0" y="168.0" class="t-klein">win</text>
+  <rect x="210.0" y="159.0" width="12.0" height="10.0" rx="0" fill="#e6e6e6" stroke="#8c8c8c" stroke-width="1"/>
+  <text x="226.0" y="168.0" class="t-klein">draw</text>
+  <rect x="270.0" y="159.0" width="12.0" height="10.0" rx="0" fill="#fbe0e2" stroke="#c8202b" stroke-width="1"/>
+  <text x="286.0" y="168.0" class="t-klein">loss</text>
+</svg>
