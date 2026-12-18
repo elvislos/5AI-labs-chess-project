@@ -256,11 +256,17 @@ class alphaBetaAgent(Agent):
         if board.is_game_over():
             return self.evaluate(board)
 
+        ply = self.ply_from_root(board)
+
+        # Check extension: wie schaak staat, heeft weinig zetten en de stelling is scherp.
+        # Eén ply extra kost dus weinig en laat ons matcombinaties zien die net achter de horizon liggen.
+        if board.is_check() and ply < MAX_PLY:
+            depth += 1
+
         # Niet meteen evalueren op de horizon: eerst de slagwisselingen uitrekenen
         if depth == 0:
             return self.quiescence(board, alpha, beta, maximizing)
 
-        ply = self.ply_from_root(board)
         original_alpha, original_beta = alpha, beta
 
         # Transposition table: hebben we deze stelling al eens (minstens even diep) doorzocht?
