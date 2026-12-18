@@ -1,9 +1,11 @@
 import random
 import time
 from dataclasses import dataclass
-from typing import Callable
+from enum import Enum
+from typing import Callable, NamedTuple
 
 import chess
+import chess.polyglot
 from chess import Board, Move
 from fiveaichess.agents.agent import Agent
 from fiveaichess.utilities.utility import Utility
@@ -47,9 +49,26 @@ PRIORITY_KILLER = 80
 # Scores boven deze grens zijn mat-scores (geen materiaalvoordeel komt ooit zo hoog)
 MATE_THRESHOLD = MATE_SCORE - 1000
 
+# Boven dit aantal stellingen maken we de transposition table leeg, zodat het geheugen begrensd blijft
+TT_MAX_ENTRIES = 500_000
+
 
 class SearchTimeout(Exception):
     """Wordt opgegooid zodra de tijd voor deze zet op is, om de zoektocht meteen af te breken."""
+
+
+class Bound(Enum):
+    """Wat een opgeslagen score betekent. Door alpha-beta is een score niet altijd exact."""
+    EXACT = "exact"   # de echte minimax-waarde
+    LOWER = "lower"   # er was een cutoff omdat de score >= beta: de echte waarde is minstens zo hoog
+    UPPER = "upper"   # geen enkele zet haalde alpha: de echte waarde is hoogstens zo hoog
+
+
+class TTEntry(NamedTuple):
+    depth: int
+    value: int        # mat-scores relatief aan deze knoop opgeslagen (zie value_to_table)
+    bound: Bound
+    best_move: Move | None
 
 
 @dataclass
@@ -66,8 +85,14 @@ class alphaBetaAgent(Agent):
     name = "AlphaBetaAgent"
     author = "UAntwerp - Robbe De Wit & Elvis Los"
 
-    def __init__(self, utility: Utility, time_limit_move: float):
+    def __init__(self, utility: Utility, time_limit_move: float, use_transposition_table: bool = True):
         super().__init__(utility, time_limit_move)
+        self.use_transposition_table = use_transposition_table
+        # Zobrist-hash van een stelling -> wat we er al over weten. Blijft bestaan tussen zetten:
+        # een stelling verandert niet van waarde omdat we er via een andere partij-zet terechtkomen.
+        self.transposition_table: dict[int, TTEntry] = {}
+        # Hoe vaak een opgeslagen score een zoektocht uitspaarde (voor metingen in het rapport)
+        self.tt_hits = 0
         self.deadline = 0.0
         self.last_completed_depth = 0
         # Aantal bezochte knopen in de laatste zoektocht (voor metingen in het rapport)
@@ -99,6 +124,9 @@ class alphaBetaAgent(Agent):
         self.root_ply = len(board.move_stack)
         # Killers van een vorige zet horen bij een andere stelling: opnieuw beginnen
         self.killers = self.empty_killer_table()
+        self.tt_hits = 0
+        if len(self.transposition_table) > TT_MAX_ENTRIES:
+            self.transposition_table.clear()
 
         for depth in range(1, max_depth + 1):
             try:
@@ -233,8 +261,31 @@ class alphaBetaAgent(Agent):
             return self.quiescence(board, alpha, beta, maximizing)
 
         ply = self.ply_from_root(board)
+        original_alpha, original_beta = alpha, beta
+
+        # Transposition table: hebben we deze stelling al eens (minstens even diep) doorzocht?
+        key = chess.polyglot.zobrist_hash(board) if self.use_transposition_table else None
+        entry = self.transposition_table.get(key) if key is not None else None
+        table_move = None
+        if entry is not None:
+            # Ook als de opgeslagen zoektocht te ondiep was, is haar beste zet een goede eerste gok
+            table_move = entry.best_move
+            if entry.depth >= depth:
+                stored = self.value_from_table(entry.value, ply)
+                if entry.bound == Bound.EXACT:
+                    self.tt_hits += 1
+                    return stored
+                if entry.bound == Bound.LOWER:
+                    alpha = max(alpha, stored)
+                else:
+                    beta = min(beta, stored)
+                if alpha >= beta:
+                    self.tt_hits += 1
+                    return stored
+
         killers = self.killers[ply] if ply < MAX_PLY else []
-        ordered_moves = self.order_moves(board, board.legal_moves, killers=killers)
+        ordered_moves = self.order_moves(board, board.legal_moves, first_move=table_move, killers=killers)
+        best_move = None
 
         if maximizing:
             value = -INFINITY
@@ -245,26 +296,65 @@ class alphaBetaAgent(Agent):
                 finally:
                     board.pop()
 
-                value = max(value, val)
+                if val > value:
+                    value, best_move = val, move
                 alpha = max(alpha, value)
                 if alpha >= beta:
                     self.store_killer(board, move)
                     break
-            return value
+        else:
+            value = INFINITY
+            for move in ordered_moves:
+                board.push(move)
+                try:
+                    val = self.alpha_beta(board, depth - 1, alpha, beta, True)
+                finally:
+                    board.pop()
 
-        value = INFINITY
-        for move in ordered_moves:
-            board.push(move)
-            try:
-                val = self.alpha_beta(board, depth - 1, alpha, beta, True)
-            finally:
-                board.pop()
+                if val < value:
+                    value, best_move = val, move
+                beta = min(beta, value)
+                if beta <= alpha:
+                    self.store_killer(board, move)
+                    break
 
-            value = min(value, val)
-            beta = min(beta, value)
-            if beta <= alpha:
-                self.store_killer(board, move)
-                break
+        if key is not None:
+            self.store_in_table(key, depth, value, original_alpha, original_beta, best_move, ply)
+        return value
+
+    def store_in_table(self, key: int, depth: int, value: int, original_alpha: int, original_beta: int,
+                       best_move: Move | None, ply: int) -> None:
+        """
+        Het venster waarmee we de knoop binnenkwamen, bepaalt wat de score betekent:
+        onder alpha = niemand verbeterde (bovengrens), boven beta = cutoff (ondergrens), anders exact.
+        """
+        if value <= original_alpha:
+            bound = Bound.UPPER
+        elif value >= original_beta:
+            bound = Bound.LOWER
+        else:
+            bound = Bound.EXACT
+        self.transposition_table[key] = TTEntry(depth, self.value_to_table(value, ply), bound, best_move)
+
+    @staticmethod
+    def value_to_table(value: int, ply: int) -> int:
+        """
+        Een mat-score bevat de afstand tot de mat vanaf de WORTEL. Dezelfde stelling kan later op een
+        andere ply terugkomen, dus slaan we de afstand vanaf DEZE knoop op.
+        """
+        if value >= MATE_THRESHOLD:
+            return value + ply
+        if value <= -MATE_THRESHOLD:
+            return value - ply
+        return value
+
+    @staticmethod
+    def value_from_table(value: int, ply: int) -> int:
+        """Omgekeerde van value_to_table: terug naar afstand vanaf de wortel van de huidige zoektocht."""
+        if value >= MATE_THRESHOLD:
+            return value - ply
+        if value <= -MATE_THRESHOLD:
+            return value + ply
         return value
 
     def quiescence(self, board: Board, alpha: int, beta: int, maximizing: bool) -> int:
