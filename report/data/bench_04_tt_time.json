@@ -1,0 +1,56 @@
+{
+  "label": "04-transposition-table",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "Nf3",
+      "depth": 6,
+      "nodes": 98890,
+      "seconds": 3.0,
+      "nodes_per_second": 32962,
+      "tt_hits": 4075
+    },
+    "middlegame": {
+      "move": "c4",
+      "depth": 4,
+      "nodes": 86546,
+      "seconds": 3.0,
+      "nodes_per_second": 28848,
+      "tt_hits": 443
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 6,
+      "nodes": 95632,
+      "seconds": 3.0,
+      "nodes_per_second": 31877,
+      "tt_hits": 2297
+    },
+    "horizon_trap": {
+      "move": "e4",
+      "depth": 4,
+      "nodes": 102723,
+      "seconds": 3.0,
+      "nodes_per_second": 34240,
+      "tt_hits": 911
+    },
+    "king_pawn_endgame": {
+      "move": "Kf4",
+      "depth": 16,
+      "nodes": 173461,
+      "seconds": 3.0,
+      "nodes_per_second": 57819,
+      "tt_hits": 59849
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 5,
+      "nodes": 108604,
+      "seconds": 3.0,
+      "nodes_per_second": 36200,
+      "tt_hits": 1668
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "label": "09 + tapered king",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "Nf3",
+      "depth": 5,
+      "nodes": 122511,
+      "seconds": 3.0,
+      "nodes_per_second": 40836,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "c4",
+      "depth": 4,
+      "nodes": 99692,
+      "seconds": 3.0,
+      "nodes_per_second": 33230,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 5,
+      "nodes": 117651,
+      "seconds": 3.0,
+      "nodes_per_second": 39216,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "e4",
+      "depth": 4,
+      "nodes": 117001,
+      "seconds": 3.0,
+      "nodes_per_second": 38999,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kd4",
+      "depth": 9,
+      "nodes": 186194,
+      "seconds": 3.0,
+      "nodes_per_second": 62063,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": 131424,
+      "seconds": 3.0,
+      "nodes_per_second": 43806,
+      "tt_hits": null
+    }
+  }
+}

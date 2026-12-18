@@ -1,0 +1,56 @@
+{
+  "label": "03-passed-pawns",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "Nf3",
+      "depth": 5,
+      "nodes": 116240,
+      "seconds": 3.0,
+      "nodes_per_second": 38745,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "c4",
+      "depth": 4,
+      "nodes": 90908,
+      "seconds": 3.0,
+      "nodes_per_second": 30302,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 5,
+      "nodes": 108722,
+      "seconds": 3.0,
+      "nodes_per_second": 36240,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "e4",
+      "depth": 4,
+      "nodes": 102473,
+      "seconds": 3.0,
+      "nodes_per_second": 34157,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kd4",
+      "depth": 8,
+      "nodes": 181274,
+      "seconds": 3.0,
+      "nodes_per_second": 60423,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": 120102,
+      "seconds": 3.0,
+      "nodes_per_second": 40033,
+      "tt_hits": null
+    }
+  }
+}

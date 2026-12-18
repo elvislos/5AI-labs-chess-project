@@ -1,0 +1,138 @@
+{
+  "opening": {
+    "minimax": {
+      "1": {
+        "nodes": 21,
+        "value": 50,
+        "seconds": 0.0
+      },
+      "2": {
+        "nodes": 421,
+        "value": 0,
+        "seconds": 0.01
+      },
+      "3": {
+        "nodes": 9323,
+        "value": 50,
+        "seconds": 0.39
+      },
+      "4": {
+        "nodes": 206604,
+        "value": 0,
+        "seconds": 7.19
+      }
+    },
+    "alphabeta": {
+      "1": {
+        "nodes": 21,
+        "value": 50,
+        "seconds": 0.0
+      },
+      "2": {
+        "nodes": 84,
+        "value": 0,
+        "seconds": 0.0
+      },
+      "3": {
+        "nodes": 778,
+        "value": 50,
+        "seconds": 0.03
+      },
+      "4": {
+        "nodes": 3155,
+        "value": 0,
+        "seconds": 0.11
+      }
+    },
+    "alphabeta_ordered": {
+      "1": {
+        "nodes": 21,
+        "value": 50,
+        "seconds": 0.0
+      },
+      "2": {
+        "nodes": 84,
+        "value": 0,
+        "seconds": 0.0
+      },
+      "3": {
+        "nodes": 777,
+        "value": 50,
+        "seconds": 0.03
+      },
+      "4": {
+        "nodes": 3126,
+        "value": 0,
+        "seconds": 0.11
+      }
+    }
+  },
+  "middlegame": {
+    "minimax": {
+      "1": {
+        "nodes": 45,
+        "value": -273,
+        "seconds": 0.0
+      },
+      "2": {
+        "nodes": 1425,
+        "value": -388,
+        "seconds": 0.05
+      },
+      "3": {
+        "nodes": 59389,
+        "value": -228,
+        "seconds": 2.13
+      },
+      "4": {
+        "nodes": 1955861,
+        "value": -451,
+        "seconds": 70.33
+      }
+    },
+    "alphabeta": {
+      "1": {
+        "nodes": 45,
+        "value": -273,
+        "seconds": 0.0
+      },
+      "2": {
+        "nodes": 975,
+        "value": -388,
+        "seconds": 0.03
+      },
+      "3": {
+        "nodes": 4990,
+        "value": -228,
+        "seconds": 0.19
+      },
+      "4": {
+        "nodes": 332461,
+        "value": -451,
+        "seconds": 11.65
+      }
+    },
+    "alphabeta_ordered": {
+      "1": {
+        "nodes": 45,
+        "value": -273,
+        "seconds": 0.0
+      },
+      "2": {
+        "nodes": 120,
+        "value": -388,
+        "seconds": 0.0
+      },
+      "3": {
+        "nodes": 2323,
+        "value": -228,
+        "seconds": 0.09
+      },
+      "4": {
+        "nodes": 7302,
+        "value": -451,
+        "seconds": 0.28
+      }
+    }
+  }
+}

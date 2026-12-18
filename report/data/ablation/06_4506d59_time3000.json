@@ -1,0 +1,56 @@
+{
+  "label": "06 + mate distance",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "b3",
+      "depth": 6,
+      "nodes": 198079,
+      "seconds": 3.0,
+      "nodes_per_second": 66024,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "dxc5",
+      "depth": 5,
+      "nodes": 232100,
+      "seconds": 3.0,
+      "nodes_per_second": 77364,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 6,
+      "nodes": 223859,
+      "seconds": 3.0,
+      "nodes_per_second": 74618,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "a3",
+      "depth": 5,
+      "nodes": 205368,
+      "seconds": 3.0,
+      "nodes_per_second": 68455,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kd2",
+      "depth": 10,
+      "nodes": 263823,
+      "seconds": 3.0,
+      "nodes_per_second": 87939,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 5,
+      "nodes": 212794,
+      "seconds": 3.0,
+      "nodes_per_second": 70929,
+      "tt_hits": null
+    }
+  }
+}

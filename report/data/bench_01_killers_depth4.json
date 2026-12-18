@@ -1,0 +1,57 @@
+{
+  "label": "01-killers",
+  "constraints": {
+    "depth": 4,
+    "movetime": 600000
+  },
+  "results": {
+    "opening": {
+      "move": "Nf3",
+      "depth": 4,
+      "nodes": 5000,
+      "seconds": 0.121,
+      "nodes_per_second": 41429,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "O-O",
+      "depth": 4,
+      "nodes": 38603,
+      "seconds": 1.187,
+      "nodes_per_second": 32535,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 4,
+      "nodes": 6616,
+      "seconds": 0.182,
+      "nodes_per_second": 36369,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "e4",
+      "depth": 4,
+      "nodes": 24332,
+      "seconds": 0.762,
+      "nodes_per_second": 31916,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kf2",
+      "depth": 4,
+      "nodes": 723,
+      "seconds": 0.011,
+      "nodes_per_second": 63652,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": 22362,
+      "seconds": 0.678,
+      "nodes_per_second": 32990,
+      "tt_hits": null
+    }
+  }
+}

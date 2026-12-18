@@ -1,0 +1,56 @@
+{
+  "label": "05 + cheap draw checks",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "h3",
+      "depth": 6,
+      "nodes": 195999,
+      "seconds": 3.0,
+      "nodes_per_second": 65331,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "g3",
+      "depth": 5,
+      "nodes": 248316,
+      "seconds": 3.0,
+      "nodes_per_second": 82770,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 6,
+      "nodes": 225549,
+      "seconds": 3.0,
+      "nodes_per_second": 75181,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "b3",
+      "depth": 5,
+      "nodes": 210485,
+      "seconds": 3.0,
+      "nodes_per_second": 70160,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kd4",
+      "depth": 10,
+      "nodes": 269310,
+      "seconds": 3.0,
+      "nodes_per_second": 89768,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 5,
+      "nodes": 213313,
+      "seconds": 3.0,
+      "nodes_per_second": 71102,
+      "tt_hits": null
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "label": "01 alpha-beta, depth 3, material",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "Nh3",
+      "depth": null,
+      "nodes": null,
+      "seconds": 0.051,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "Bb5",
+      "depth": null,
+      "nodes": null,
+      "seconds": 0.415,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": null,
+      "nodes": null,
+      "seconds": 0.219,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "Qh5",
+      "depth": null,
+      "nodes": null,
+      "seconds": 0.178,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kf4",
+      "depth": null,
+      "nodes": null,
+      "seconds": 0.005,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": null,
+      "nodes": null,
+      "seconds": 0.325,
+      "nodes_per_second": null,
+      "tt_hits": null
+    }
+  }
+}

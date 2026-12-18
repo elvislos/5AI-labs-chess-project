@@ -1,0 +1,56 @@
+{
+  "label": "05-check-extension",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "Nf3",
+      "depth": 6,
+      "nodes": 98435,
+      "seconds": 3.0,
+      "nodes_per_second": 32810,
+      "tt_hits": 4067
+    },
+    "middlegame": {
+      "move": "c4",
+      "depth": 4,
+      "nodes": 84261,
+      "seconds": 3.0,
+      "nodes_per_second": 28086,
+      "tt_hits": 717
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 5,
+      "nodes": 92893,
+      "seconds": 3.0,
+      "nodes_per_second": 30963,
+      "tt_hits": 1707
+    },
+    "horizon_trap": {
+      "move": "e4",
+      "depth": 4,
+      "nodes": 96889,
+      "seconds": 3.0,
+      "nodes_per_second": 32295,
+      "tt_hits": 1018
+    },
+    "king_pawn_endgame": {
+      "move": "Kd4",
+      "depth": 17,
+      "nodes": 164846,
+      "seconds": 3.0,
+      "nodes_per_second": 54947,
+      "tt_hits": 56193
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": 103961,
+      "seconds": 3.0,
+      "nodes_per_second": 34653,
+      "tt_hits": 1465
+    }
+  }
+}

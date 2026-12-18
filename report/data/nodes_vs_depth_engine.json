@@ -1,0 +1,50 @@
+{
+  "opening": {
+    "engine": {
+      "1": {
+        "nodes": 40,
+        "value": 50,
+        "seconds": 0.0
+      },
+      "2": {
+        "nodes": 152,
+        "value": 0,
+        "seconds": 0.0
+      },
+      "3": {
+        "nodes": 1165,
+        "value": 50,
+        "seconds": 0.03
+      },
+      "4": {
+        "nodes": 3512,
+        "value": 0,
+        "seconds": 0.11
+      }
+    }
+  },
+  "middlegame": {
+    "engine": {
+      "1": {
+        "nodes": 194,
+        "value": -330,
+        "seconds": 0.01
+      },
+      "2": {
+        "nodes": 1132,
+        "value": -340,
+        "seconds": 0.04
+      },
+      "3": {
+        "nodes": 14747,
+        "value": -348,
+        "seconds": 0.51
+      },
+      "4": {
+        "nodes": 39559,
+        "value": -358,
+        "seconds": 1.51
+      }
+    }
+  }
+}

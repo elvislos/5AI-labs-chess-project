@@ -1,0 +1,24 @@
+{
+  "player_a": "current",
+  "player_b": "git:851e6fe",
+  "games": 10,
+  "movetime_s": 1.0,
+  "wins_a": 9,
+  "draws": 1,
+  "losses_a": 0,
+  "score_a": 0.95,
+  "elo_difference_a": 512,
+  "minutes": 6.1,
+  "results": [
+    "1-0",
+    "0-1",
+    "1-0",
+    "0-1",
+    "1-0",
+    "1/2-1/2",
+    "1-0",
+    "0-1",
+    "1-0",
+    "0-1"
+  ]
+}

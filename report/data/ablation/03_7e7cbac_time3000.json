@@ -1,0 +1,56 @@
+{
+  "label": "03 + MVV-LVA ordering",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "g3",
+      "depth": 5,
+      "nodes": 34453,
+      "seconds": 3.0,
+      "nodes_per_second": 11484,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "dxc5",
+      "depth": 4,
+      "nodes": 23661,
+      "seconds": 3.0,
+      "nodes_per_second": 7887,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 5,
+      "nodes": 27983,
+      "seconds": 3.0,
+      "nodes_per_second": 9327,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "Qg4",
+      "depth": 4,
+      "nodes": 27147,
+      "seconds": 3.0,
+      "nodes_per_second": 9049,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Ke2",
+      "depth": 8,
+      "nodes": 61730,
+      "seconds": 3.0,
+      "nodes_per_second": 20576,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": 21587,
+      "seconds": 3.0,
+      "nodes_per_second": 7195,
+      "tt_hits": null
+    }
+  }
+}

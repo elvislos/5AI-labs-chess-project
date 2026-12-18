@@ -1,0 +1,100 @@
+[Event "Lab 4 match: Italian"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "1"]
+[White "current"]
+[Black "Stockfish 1320"]
+[Result "1/2-1/2"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. O-O a6 5. Nc3 Nf6 6. d4 d6 7. d5 Nb8 8. Be3 Ng4 9. Bd2 h6 10. h3 h5 11. hxg4 b5 12. Bd3 hxg4 13. Nh2 Bg5 14. f4 Bxf4 15. Bxf4 g5 16. Bg3 f6 17. Nxg4 Rh1+ 18. Kxh1 Bxg4 19. Qxg4 Kf7 20. Qxg5 Nd7 21. Kg1 c6 22. Qh5+ Ke7 23. Qh7+ Kf8 24. Qh8+ Kf7 25. Qh5+ Kg8 26. Qg6+ Kf8 27. Qh6+ Kf7 1/2-1/2
+
+[Event "Lab 4 match: Italian"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Stockfish 1320"]
+[Black "current"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6 5. c3 Nxe4 6. Bxf7+ Kxf7 7. d3 Nxf2 8. Nd4 Kg8 9. Rxf2 exd4 10. Rf5 d5 11. Rxd5 Qxd5 12. c4 Qe5 13. Qf3 Qe1+ 14. Qf1 Qxf1+ 15. Kxf1 Bf5 16. Kg1 Ne5 17. b4 Bxb4 18. Bd2 Bd6 19. Na3 Bxa3 20. Re1 Nxd3 21. Bb4 Bxb4 22. Re7 Bxe7 23. g3 Kf7 24. a4 Ne5 25. g4 Bxg4 26. Kg2 Nxc4 27. h3 Bd7 28. h4 Bxh4 29. a5 Bc6+ 30. Kf1 Nxa5 31. Ke2 Be4 32. Kf1 d3 33. Kg1 d2 34. Kh2 d1=Q 35. Kh3 Bf2 36. Kh2 Qh5# 0-1
+
+[Event "Lab 4 match: Queen's Gambit Declined"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "current"]
+[Black "Stockfish 1320"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 e6 3. Nc3 h6 4. cxd5 Nf6 5. Qa4+ Bd7 6. Qb3 exd5 7. Nxd5 Bd6 8. Qxb7 Nc6 9. Nxf6+ gxf6 10. Nf3 h5 11. e4 Bb4+ 12. Ke2 O-O 13. d5 Qe7 14. dxc6 Bc8 15. Qxa8 Ba6+ 16. Ke3 Bc5+ 17. Kd2 Bxf1 18. Qb7 Rd8+ 19. Kc3 Rd3+ 20. Kc2 Qxe4 21. Ng5 fxg5 22. Bxg5 Rd4+ 23. Kc1 Rc4+ 24. Kd2 Qe2# 0-1
+
+[Event "Lab 4 match: Queen's Gambit Declined"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Stockfish 1320"]
+[Black "current"]
+[Result "0-1"]
+
+1. d4 d5 2. c4 e6 3. Qc2 Nf6 4. Nc3 Nc6 5. Nf3 dxc4 6. Qa4 Bb4 7. e3 Nd5 8. Bd2 Bxc3 9. bxc3 Nb6 10. Qc2 O-O 11. Bc1 Qf6 12. a4 e5 13. a5 Nd5 14. Bxc4 Be6 15. O-O Nxe3 16. Bxe3 Bxc4 17. Rfd1 Rfe8 18. Ng5 h6 19. Qh7+ Kf8 20. dxe5 Qxe5 21. Ra4 Qb5 22. h4 Rxe3 23. Rxc4 Qxc4 24. Nh3 Qg4 25. Rd7 Ke8 26. Rxc7 Qd1+ 27. Kh2 Qd6+ 28. Nf4 Qxf4+ 29. Kh1 Re1# 0-1
+
+[Event "Lab 4 match: Sicilian"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "current"]
+[Black "Stockfish 1320"]
+[Result "1-0"]
+
+1. e4 c5 2. Nf3 d6 3. Bb5+ Nd7 4. d4 Nf6 5. Nc3 a6 6. Bxd7+ Nxd7 7. O-O cxd4 8. Qxd4 b5 9. Qd5 Rb8 10. Bg5 b4 11. Ne2 Qb6 12. Be3 e6 13. Bxb6 exd5 14. Bc7 Ra8 15. exd5 Be7 16. Nf4 Bb7 17. Rfe1 Kf8 18. Nd4 g5 19. Nf5 Rc8 20. Bxd6 gxf4 21. Nxe7 Rd8 22. Ng6+ Kg7 23. Nxh8 Bxd5 24. Rad1 Be6 25. Be5+ f6 26. Bxf4 b3 27. Rxe6 Ne5 28. Rxd8 h6 29. Re7+ Nf7 30. Rxf7# 1-0
+
+[Event "Lab 4 match: Sicilian"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Stockfish 1320"]
+[Black "current"]
+[Result "0-1"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. f3 e5 6. Bb5+ Nbd7 7. Nf5 d5 8. Nc3 d4 9. Ne2 Qa5+ 10. Qd2 Qxb5 11. c3 d3 12. Neg3 Nc5 13. Nxg7+ Bxg7 14. a3 O-O 15. Nf5 Bxf5 16. Kf1 Nb3 17. Qd1 d2+ 18. Kg1 Qb6+ 19. Kf1 dxc1=Q 20. Rxc1 Nxc1 21. exf5 Qxb2 22. g3 Qxc3 23. Qd2 Qxd2 24. h3 Nd3 25. h4 Qf2# 0-1
+
+[Event "Lab 4 match: French"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "current"]
+[Black "Stockfish 1320"]
+[Result "1-0"]
+
+1. e4 e6 2. d4 d5 3. Nd2 Nc6 4. Ngf3 Be7 5. e5 Bd7 6. Nb3 a5 7. Nbd2 a4 8. Bd3 a3 9. bxa3 b6 10. O-O Qb8 11. Re1 Qc8 12. Nb1 Bd8 13. Nc3 Nge7 14. Bb2 Na5 15. Qe2 Ng6 16. Bxg6 Nc4 17. Bxf7+ Kxf7 18. Bc1 Re8 19. Qd3 Kg8 20. Nd2 Qa6 21. Nxc4 Qxc4 22. Qxc4 Ra4 23. Qd3 Bb5 24. Qxb5 Re7 25. Qxa4 b5 26. Qxb5 Rf7 27. Qe8+ Rf8 28. Qxe6+ Kh8 29. Nxd5 Bh4 30. Re2 c6 31. Qxc6 g5 32. g3 Rf3 33. Nf6 Rd3 34. Qe8+ Kg7 35. Qg8+ Kh6 36. Qxh7# 1-0
+
+[Event "Lab 4 match: French"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "Stockfish 1320"]
+[Black "current"]
+[Result "0-1"]
+
+1. e4 e6 2. d4 d5 3. Qe2 dxe4 4. Qxe4 Nf6 5. Qf4 Nd5 6. Qd2 Nc6 7. c3 Bd6 8. Na3 Bxa3 9. bxa3 O-O 10. Bd3 e5 11. Ne2 exd4 12. O-O dxc3 13. Qc2 Qf6 14. Bxh7+ Kh8 15. Be4 Nce7 16. Be3 Bf5 17. Bd4 Bxe4 18. Qxe4 Qd6 19. Bxc3 Qxa3 20. Rfd1 Qd6 21. Rab1 Rfb8 22. Qf3 Kg8 23. h4 c5 24. Bb2 Re8 25. h5 Rab8 26. Ng3 Qd7 27. h6 gxh6 28. Nh5 Qc6 29. Rbc1 Rbd8 30. Ng7 Rf8 31. Nh5 Qb6 32. Bf6 Nxf6 33. Qg3+ Ng6 34. Qf3 Nxh5 35. Rxd8 Rxd8 36. Qxh5 Rd2 37. Qf5 Qc7 38. a3 c4 39. Qxg6+ fxg6 40. a4 Ra2 41. g4 Qf4 42. Rxc4 Qxf2+ 43. Kh1 Qh2# 0-1
+
+[Event "Lab 4 match: English"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "current"]
+[Black "Stockfish 1320"]
+[Result "1-0"]
+
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Qe7 4. e4 c5 5. Nd5 Nxd5 6. cxd5 d6 7. Bb5+ Nd7 8. d3 Rb8 9. O-O a6 10. Bc4 b5 11. Bb3 g6 12. Bg5 Nf6 13. Re1 Bg7 14. Qc2 Bd7 15. Be3 O-O 16. h3 Bc8 17. Rad1 Nh5 18. Bg5 Qd7 19. Bh4 h6 20. Qe2 Nf4 21. Qe3 Nxg2 22. Kxg2 c4 23. dxc4 g5 24. Bg3 f5 25. exf5 Qf7 26. cxb5 Bd7 27. bxa6 Qxf5 28. Rh1 e4 29. Nd4 Qf3+ 30. Nxf3 Bxh3+ 31. Kxh3 g4+ 32. Kxg4 Rxf3 33. Qxe4 Rb4 34. Qxb4 Bc3 35. bxc3 h5+ 36. Kxf3 Kf7 37. a7 h4 38. Rxh4 Kg7 39. a8=Q Kf6 40. Qf8+ Kg5 41. Qg4# 1-0
+
+[Event "Lab 4 match: English"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "Stockfish 1320"]
+[Black "current"]
+[Result "0-1"]
+
+1. c4 e5 2. Nc3 Nf6 3. e3 Nc6 4. a3 g6 5. b4 Bg7 6. Qb3 O-O 7. Bd3 e4 8. Bc2 d6 9. f4 a5 10. b5 Ne7 11. Rb1 Bf5 12. a4 d5 13. Nge2 dxc4 14. Qb2 Qd6 15. Qa1 Ned5 16. Ba3 Nb4 17. Rc1 Rfd8 18. Bb1 Qxd2+ 19. Kf1 Nfd5 20. Bxe4 Bxc3 21. Bxd5 Bxa1 22. Bxb7 Bd3 23. Re1 Nc2 24. Bb4 axb4 25. Kf2 Qxe3+ 26. Kf1 Bd4 27. f5 Qf2# 0-1
+

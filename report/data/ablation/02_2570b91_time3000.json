@@ -1,0 +1,56 @@
+{
+  "label": "02 + iterative deepening",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "g3",
+      "depth": 5,
+      "nodes": null,
+      "seconds": 3.0,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "dxc5",
+      "depth": 3,
+      "nodes": null,
+      "seconds": 3.0,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 4,
+      "nodes": null,
+      "seconds": 3.0,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "Qg4",
+      "depth": 4,
+      "nodes": null,
+      "seconds": 3.0,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kf4",
+      "depth": 8,
+      "nodes": null,
+      "seconds": 3.0,
+      "nodes_per_second": null,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": null,
+      "seconds": 3.0,
+      "nodes_per_second": null,
+      "tt_hits": null
+    }
+  }
+}

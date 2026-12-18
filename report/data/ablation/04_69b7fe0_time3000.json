@@ -1,0 +1,56 @@
+{
+  "label": "04 + quiescence",
+  "constraints": {
+    "movetime": 3000
+  },
+  "results": {
+    "opening": {
+      "move": "e4",
+      "depth": 5,
+      "nodes": 50085,
+      "seconds": 3.0,
+      "nodes_per_second": 16694,
+      "tt_hits": null
+    },
+    "middlegame": {
+      "move": "dxc5",
+      "depth": 4,
+      "nodes": 29829,
+      "seconds": 3.0,
+      "nodes_per_second": 9943,
+      "tt_hits": null
+    },
+    "hanging_queen": {
+      "move": "Bxg5",
+      "depth": 5,
+      "nodes": 39457,
+      "seconds": 3.0,
+      "nodes_per_second": 13152,
+      "tt_hits": null
+    },
+    "horizon_trap": {
+      "move": "a3",
+      "depth": 4,
+      "nodes": 33733,
+      "seconds": 3.0,
+      "nodes_per_second": 11244,
+      "tt_hits": null
+    },
+    "king_pawn_endgame": {
+      "move": "Kf4",
+      "depth": 8,
+      "nodes": 93002,
+      "seconds": 3.0,
+      "nodes_per_second": 31000,
+      "tt_hits": null
+    },
+    "mate_in_two": {
+      "move": "Nf6+",
+      "depth": 4,
+      "nodes": 27810,
+      "seconds": 3.0,
+      "nodes_per_second": 9270,
+      "tt_hits": null
+    }
+  }
+}
