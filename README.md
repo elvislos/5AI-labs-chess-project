@@ -6,6 +6,36 @@ This repository provides a light-weight framework built on top of `python-chess`
 
 Follow the instructions below to install, run, and extend the framework.
 
+## Our engine (group 10: Elvis Los & Robbe De Wit)
+
+Our engine is `fiveaichess/engines/alphaBetaEngine.py`. It combines:
+
+- **Agent** `fiveaichess/agents/alphaBetaAgent.py`: alpha-beta search with iterative deepening and time management from the UCI clock, move ordering (previous best move / transposition-table move, MVV-LVA captures, promotions, killer moves), a transposition table (Zobrist hashing, exact/lower/upper bounds), quiescence search, a check extension, mate-distance scoring and a polyglot opening book.
+- **Utility** `fiveaichess/utilities/alphaBetaUtility.py`: material, piece-square tables, a tapered king evaluation (middlegame to endgame), bishop pair, doubled and isolated pawns, and passed pawns.
+
+### Run it
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e .
+```
+
+macOS/Linux: `./fiveaichess.sh` starts the engine with the interpreter from `.venv`. Windows: `fiveaichess.bat`. Type `uci`, then `isready`, `position startpos` and `go movetime 2000`; the engine prints `info` lines per completed depth and a `bestmove`. Register the script in a GUI such as En Croissant as described below.
+
+If `import fiveaichess` fails when running a script directly, run it as a module from the project root (`python -m scripts.play_self`) or set `PYTHONPATH` to the project root.
+
+### Tests and measurements
+
+```bash
+PYTHONPATH=. .venv/bin/python -m unittest discover tests
+PYTHONPATH=. .venv/bin/python -m scripts.bench --movetime 3000
+PYTHONPATH=. .venv/bin/python -m scripts.match --a current --b stockfish:1500 --games 10 --movetime 1000
+```
+
+`scripts/bench.py` measures depth, nodes and speed on fixed positions; `scripts/match.py` plays our engine against Stockfish (`stockfish:<elo>`) or an older version of our engine (`git:<commit>`). The measurements behind our report are in `report/data/`.
+
+The opening book `data/book.bin` is `performance.bin` from the [python-chess repository](https://github.com/niklasf/python-chess/tree/master/data/polyglot) (originally from WBEC Ridderkerk). Without the file the engine simply searches from move one.
+
 ## Gettting started
 
 Make sure your virtual environment is active if you use one.
