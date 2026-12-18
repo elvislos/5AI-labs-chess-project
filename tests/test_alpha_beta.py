@@ -4,7 +4,7 @@ import unittest
 import chess
 
 from fiveaichess.agents.alphaBetaAgent import alphaBetaAgent
-from fiveaichess.utilities.alphaBetaUtility import alphaBetaUtility
+from fiveaichess.utilities.alphaBetaUtility import MATE_SCORE, alphaBetaUtility
 
 
 # Kort houden zodat de tests snel lopen; genoeg om deze eenvoudige stellingen op te lossen
@@ -14,11 +14,34 @@ TEST_MOVETIME_MS = 1000
 TIME_MARGIN_S = 0.5
 
 
+# Ruime tijd zodat de vaste diepte, en niet de klok, de zoektocht stopt
+FIXED_DEPTH_TIME_MS = 600_000
+
+MIDDLEGAME_FEN = "r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 8"
+
+
+def make_agent(use_transposition_table: bool = True) -> alphaBetaAgent:
+    agent = alphaBetaAgent(alphaBetaUtility(), time_limit_move=5.0,
+                           use_transposition_table=use_transposition_table)
+    # Deze tests gaan over het zoeken; het boek zou sommige stellingen meteen beantwoorden
+    agent.use_opening_book = False
+    return agent
+
+
 def best_move(fen: str, constraints: dict[str, int] | None = None) -> tuple[chess.Board, chess.Move]:
     board = chess.Board(fen)
-    agent = alphaBetaAgent(alphaBetaUtility(), time_limit_move=5.0)
-    move = agent.calculate_move(board, constraints or {"movetime": TEST_MOVETIME_MS})
+    move = make_agent().calculate_move(board, constraints or {"movetime": TEST_MOVETIME_MS})
     return board, move
+
+
+def search_fixed_depth(fen: str, depth: int, use_transposition_table: bool = True) -> tuple[str, int]:
+    """Zoekt tot een vaste diepte en geeft de gekozen zet (SAN) en de score van de wortel terug."""
+    board = chess.Board(fen)
+    agent = make_agent(use_transposition_table)
+    scores = []
+    agent.on_depth_completed = lambda progress: scores.append(progress.score)
+    move = agent.calculate_move(board, {"depth": depth, "movetime": FIXED_DEPTH_TIME_MS})
+    return board.san(move), scores[-1]
 
 
 class AlphaBetaAgentTest(unittest.TestCase):
@@ -46,9 +69,9 @@ class AlphaBetaAgentTest(unittest.TestCase):
         self.assertNotIn(board.san(move), {"Qxd5", "Nxd5"})
 
     def test_returns_legal_move_and_leaves_board_unchanged_after_timeout(self):
-        board = chess.Board("r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 8")
+        board = chess.Board(MIDDLEGAME_FEN)
         fen_before = board.fen()
-        agent = alphaBetaAgent(alphaBetaUtility(), time_limit_move=5.0)
+        agent = make_agent()
 
         move = agent.calculate_move(board, {"movetime": 200})
 
@@ -57,7 +80,7 @@ class AlphaBetaAgentTest(unittest.TestCase):
 
     def test_respects_clock_time_budget(self):
         board = chess.Board()
-        agent = alphaBetaAgent(alphaBetaUtility(), time_limit_move=5.0)
+        agent = make_agent()
         # 30 s resterend / 30 zetten + 0 increment = budget van 1 s
         constraints = {"wtime": 30000, "btime": 30000}
 
@@ -66,6 +89,39 @@ class AlphaBetaAgentTest(unittest.TestCase):
         elapsed = time.time() - start
 
         self.assertLess(elapsed, 1.0 + TIME_MARGIN_S)
+
+
+    def test_transposition_table_gives_same_move_and_score(self):
+        # De TT mag het resultaat niet veranderen, alleen het werk verminderen
+        for fen in (chess.STARTING_FEN, MIDDLEGAME_FEN,
+                    "rnb1kbnr/pppp1ppp/8/4p1q1/4P3/3P4/PPP2PPP/RNBQKBNR w KQkq - 1 3"):
+            with self.subTest(fen=fen):
+                self.assertEqual(search_fixed_depth(fen, 3, use_transposition_table=False),
+                                 search_fixed_depth(fen, 3, use_transposition_table=True))
+
+    def test_king_does_not_retreat_in_pawn_endgame(self):
+        # Tapered eval: in het eindspel hoort de koning naar het centrum, niet terug naar de 2e rij
+        board, move = best_move("8/8/4k3/8/4P3/4K3/8/8 w - - 0 1")
+        self.assertEqual(board.piece_type_at(move.from_square), chess.KING)
+        self.assertGreaterEqual(chess.square_rank(move.to_square), chess.square_rank(move.from_square))
+
+    def test_check_extension_finds_quiet_mate_beyond_nominal_depth(self):
+        # Mat in 2 met een rustige schaakzet en een rustige matzet: op diepte 2 enkel zichtbaar met de extensie
+        move, score = search_fixed_depth("5K2/8/8/7k/8/2R5/2Q5/8 w - - 0 1", 2)
+        self.assertEqual(move, "Qf5+")
+        self.assertGreaterEqual(score, MATE_SCORE - 10)
+
+    def test_search_stores_killer_moves(self):
+        agent = make_agent()
+        agent.calculate_move(chess.Board(MIDDLEGAME_FEN), {"depth": 3, "movetime": FIXED_DEPTH_TIME_MS})
+        self.assertTrue(any(agent.killers), "na een zoektocht met cutoffs hoort er minstens één killer te zijn")
+
+    def test_opening_book_answers_without_searching(self):
+        board = chess.Board()
+        agent = alphaBetaAgent(alphaBetaUtility(), time_limit_move=5.0)
+        move = agent.calculate_move(board, {"movetime": TEST_MOVETIME_MS})
+        self.assertIn(move, board.legal_moves)
+        self.assertEqual(agent.nodes, 0)
 
 
 if __name__ == "__main__":
