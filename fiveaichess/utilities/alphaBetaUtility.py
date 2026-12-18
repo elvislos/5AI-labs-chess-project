@@ -96,6 +96,10 @@ BISHOP_PAIR_BONUS = 35
 DOUBLED_PAWN_PENALTY = 15
 ISOLATED_PAWN_PENALTY = 15
 
+# Bonus voor een vrijpion per relatieve rang (index 1 = startrang van de pion, 6 = één stap voor promotie):
+# hoe verder de pion staat, hoe moeilijker hij te stoppen is
+PASSED_PAWN_BONUS_BY_RANK = [0, 10, 15, 25, 40, 60, 90, 0]
+
 class alphaBetaUtility(Utility):
     PIECE_VALUES = {
         chess.PAWN: 100,
@@ -125,6 +129,7 @@ class alphaBetaUtility(Utility):
         score += self.king_score(board)
         score += self.bishop_pair_score(board)
         score += self.pawn_structure_score(board)
+        score += self.passed_pawn_score(board)
 
         return score
 
@@ -206,3 +211,29 @@ class alphaBetaUtility(Utility):
                     score -= sign * ISOLATED_PAWN_PENALTY
 
         return score
+
+    def passed_pawn_score(self, board: chess.Board) -> int:
+        """Bonus voor pionnen die geen vijandelijke pion meer voor zich hebben op hun eigen of een buurlijn."""
+        score = 0
+        for color, sign in ((chess.WHITE, 1), (chess.BLACK, -1)):
+            enemy_pawns = board.pieces(chess.PAWN, not color)
+            for square in board.pieces(chess.PAWN, color):
+                if self.is_passed_pawn(square, color, enemy_pawns):
+                    relative_rank = chess.square_rank(square) if color == chess.WHITE \
+                        else 7 - chess.square_rank(square)
+                    score += sign * PASSED_PAWN_BONUS_BY_RANK[relative_rank]
+        return score
+
+    @staticmethod
+    def is_passed_pawn(square: chess.Square, color: chess.Color, enemy_pawns: chess.SquareSet) -> bool:
+        file = chess.square_file(square)
+        rank = chess.square_rank(square)
+        for enemy in enemy_pawns:
+            if abs(chess.square_file(enemy) - file) > 1:
+                continue
+            enemy_rank = chess.square_rank(enemy)
+            # Wit loopt naar boven, zwart naar beneden: enkel pionnen 'voor' deze pion blokkeren hem
+            is_ahead = enemy_rank > rank if color == chess.WHITE else enemy_rank < rank
+            if is_ahead:
+                return False
+        return True
