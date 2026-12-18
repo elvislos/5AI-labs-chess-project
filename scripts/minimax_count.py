@@ -6,6 +6,7 @@ zodat het effect van het snoeien en van de zetvolgorde apart zichtbaar wordt:
   minimax              alle knopen
   alphabeta            alpha-beta, zetten in de volgorde van python-chess
   alphabeta_ordered    alpha-beta, slagen eerst volgens MVV-LVA (zoals in onze agent)
+  engine               onze volledige agent op die vaste diepte (telt ook quiescence-knopen mee)
 
 Voorbeeld:
   python -m scripts.minimax_count --max-depth 4 --out report/data/nodes_vs_depth.json
@@ -17,7 +18,7 @@ from pathlib import Path
 
 import chess
 
-from fiveaichess.agents.alphaBetaAgent import ORDERING_PIECE_VALUES
+from fiveaichess.agents.alphaBetaAgent import ORDERING_PIECE_VALUES, alphaBetaAgent
 from fiveaichess.utilities.alphaBetaUtility import alphaBetaUtility
 
 
@@ -27,6 +28,11 @@ POSITIONS = {
 }
 
 INFINITY = 10**9
+
+VARIANTS = ("minimax", "alphabeta", "alphabeta_ordered", "engine")
+
+# Ruime tijd zodat de vaste diepte, en niet de klok, de zoektocht van de agent stopt
+ENGINE_TIME_LIMIT_MS = 600_000
 
 
 class NodeCounter:
@@ -79,7 +85,20 @@ class NodeCounter:
         return value
 
 
+def count_engine(fen: str, depth: int) -> dict:
+    board = chess.Board(fen)
+    agent = alphaBetaAgent(alphaBetaUtility(), 5.0)
+    agent.use_opening_book = False
+    scores = []
+    agent.on_depth_completed = lambda progress: scores.append(progress.score)
+    start = time.perf_counter()
+    agent.calculate_move(board, {"depth": depth, "movetime": ENGINE_TIME_LIMIT_MS})
+    return {"nodes": agent.nodes, "value": scores[-1], "seconds": round(time.perf_counter() - start, 2)}
+
+
 def count(variant: str, fen: str, depth: int) -> dict:
+    if variant == "engine":
+        return count_engine(fen, depth)
     board = chess.Board(fen)
     counter = NodeCounter(ordered=(variant == "alphabeta_ordered"))
     maximizing = board.turn == chess.WHITE
@@ -94,13 +113,14 @@ def count(variant: str, fen: str, depth: int) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--max-depth", type=int, default=4)
+    parser.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS))
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
 
     results: dict[str, dict] = {}
     for name, fen in POSITIONS.items():
         results[name] = {}
-        for variant in ("minimax", "alphabeta", "alphabeta_ordered"):
+        for variant in args.variants:
             results[name][variant] = {}
             for depth in range(1, args.max_depth + 1):
                 r = count(variant, fen, depth)
