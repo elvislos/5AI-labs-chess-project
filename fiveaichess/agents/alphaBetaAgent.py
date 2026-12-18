@@ -2,6 +2,7 @@ import random
 import time
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 from typing import Callable, NamedTuple
 
 import chess
@@ -52,6 +53,9 @@ MATE_THRESHOLD = MATE_SCORE - 1000
 # Boven dit aantal stellingen maken we de transposition table leeg, zodat het geheugen begrensd blijft
 TT_MAX_ENTRIES = 500_000
 
+# Polyglot-openingsboek (performance.bin, zie README). Ontbreekt het bestand, dan zoeken we gewoon.
+OPENING_BOOK_PATH = Path(__file__).resolve().parents[2] / "data" / "book.bin"
+
 
 class SearchTimeout(Exception):
     """Wordt opgegooid zodra de tijd voor deze zet op is, om de zoektocht meteen af te breken."""
@@ -88,6 +92,8 @@ class alphaBetaAgent(Agent):
     def __init__(self, utility: Utility, time_limit_move: float, use_transposition_table: bool = True):
         super().__init__(utility, time_limit_move)
         self.use_transposition_table = use_transposition_table
+        # Metingen zetten dit uit: een boekzet slaat de zoektocht over
+        self.use_opening_book = True
         # Zobrist-hash van een stelling -> wat we er al over weten. Blijft bestaan tussen zetten:
         # een stelling verandert niet van waarde omdat we er via een andere partij-zet terechtkomen.
         self.transposition_table: dict[int, TTEntry] = {}
@@ -111,6 +117,13 @@ class alphaBetaAgent(Agent):
         if not legal_moves:
             raise ValueError("Geen legale zetten beschikbaar")
 
+        self.nodes = 0
+        self.last_completed_depth = 0
+        if self.use_opening_book:
+            book_move = self.opening_book_move(board)
+            if book_move is not None:
+                return book_move
+
         start_time = time.time()
         self.deadline = start_time + self.time_budget(board, constraints)
         max_depth = constraints.get("depth", MAX_DEPTH)
@@ -119,8 +132,6 @@ class alphaBetaAgent(Agent):
         # We spelen altijd de beste zet van de laatste diepte die we VOLLEDIG hebben doorzocht,
         # want een half afgewerkte diepte heeft niet alle zetten met elkaar vergeleken.
         best_move = random.choice(legal_moves)
-        self.last_completed_depth = 0
-        self.nodes = 0
         self.root_ply = len(board.move_stack)
         # Killers van een vorige zet horen bij een andere stelling: opnieuw beginnen
         self.killers = self.empty_killer_table()
@@ -140,6 +151,21 @@ class alphaBetaAgent(Agent):
                                                        time.time() - start_time, best_move))
 
         return best_move
+
+    @staticmethod
+    def opening_book_move(board: Board) -> Move | None:
+        """
+        In de opening is het aantal stellingen klein en goed bestudeerd: opzoeken is daar
+        sneller en beter dan zoeken (les 08: search versus lookup). Bij meerdere boekzetten
+        kiezen we gewogen volgens hoe vaak ze in het boek voorkomen, zodat we niet voorspelbaar zijn.
+        """
+        if not OPENING_BOOK_PATH.exists():
+            return None
+        with chess.polyglot.open_reader(OPENING_BOOK_PATH) as reader:
+            try:
+                return reader.weighted_choice(board).move
+            except IndexError:
+                return None
 
     def time_budget(self, board: Board, constraints: dict[str, int]) -> float:
         """Hoeveel seconden we aan deze zet mogen besteden. UCI geeft alle tijden in milliseconden."""
